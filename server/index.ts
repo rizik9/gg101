@@ -31,7 +31,7 @@ import { postTyping } from "./routes/chat-typing";
 import { postInboxRead } from "./routes/inbox-read";
 
 import { PING_MESSAGE, TON_API_BASE, CORS_ORIGIN } from "./config";
-import { resetDatabase } from "./routes/admin";
+import { resetDatabase, setDefaultDeadlinesAdmin } from "./routes/admin";
 import { handleTelegramWebhook } from "./routes/telegram";
 import { ensureSelfChat } from "./routes/chat";
 
