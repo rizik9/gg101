@@ -163,6 +163,11 @@ export default function Take() {
                   <div className="text-sm text-white/80 whitespace-pre-wrap">
                     {o.description || "No description"}
                   </div>
+                  {o.ownerAddress && (
+                    <div className="text-xs text-white/60 break-all">
+                      Owner: {o.ownerAddress}
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-xs text-white/60">
                     <div>
                       {o.budgetTON} TON •{" "}
@@ -188,6 +193,11 @@ export default function Take() {
                     {o.budgetTON} TON •{" "}
                     {new Date(o.createdAt).toLocaleDateString()}
                   </div>
+                  {o.ownerAddress && (
+                    <div className="mt-1 text-xs text-white/60 truncate">
+                      Owner: {o.ownerAddress}
+                    </div>
+                  )}
                 </>
               )}
             </div>
