@@ -16,6 +16,7 @@ export const getOfferById: RequestHandler = async (req, res) => {
         status: true,
         deadlineISO: true,
         createdAt: true,
+        ownerAddress: true,
 
         creator: { select: { address: true } },
 
@@ -32,6 +33,7 @@ export const getOfferById: RequestHandler = async (req, res) => {
       deadlineISO: offerRaw.deadlineISO || null,
       createdAt: offerRaw.createdAt,
       makerAddress: offerRaw.creator?.address || "",
+      ownerAddress: offerRaw.ownerAddress || "",
     };
     res.json({ offer });
   } catch (e: any) {
