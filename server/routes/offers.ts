@@ -1,6 +1,7 @@
 import type { RequestHandler } from "express";
 import { prisma } from "../lib/prisma";
 import { TON_API_BASE, TON_API_KEY } from "../config";
+import { Address } from "@ton/core";
 
 export const getOfferById: RequestHandler = async (req, res) => {
   const id = String(req.params.id || "").trim();
