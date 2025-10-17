@@ -101,7 +101,11 @@ export default function OfferPage() {
   }, [minimal?.deadlineISO]);
 
   const makerDisplay = offer
-    ? formatTonAddress(String(offer.makerAddress || offer.ownerAddress || ""))
+    ? String(
+        offer.makerFriendly ||
+          offer.ownerFriendly ||
+          formatTonAddress(String(offer.makerAddress || offer.ownerAddress || "")),
+      )
     : "";
 
   return (
@@ -136,7 +140,7 @@ export default function OfferPage() {
             </div>
             {makerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Заказ��ик: {makerDisplay}
+                Заказчик: {makerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
