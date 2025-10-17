@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { apiUrl } from "@/lib/api";
 import { useWalletAddress } from "@/hooks/useTon";
 import { useToast } from "@/hooks/use-toast";
+import { formatTonAddress } from "@/lib/ton";
 
 export default function OfferPage() {
   const { id } = useParams<{ id: string }>();
