@@ -51,6 +51,7 @@ export default function Take() {
             status: String(d.status ?? "open"),
             createdAt: String(d.createdAt ?? new Date().toISOString()),
             imageUrl: d.imageUrl ?? null,
+            ownerAddress: d.ownerAddress ?? undefined,
           }));
           const seen = new Set<string>();
           const deduped: Offer[] = [];
