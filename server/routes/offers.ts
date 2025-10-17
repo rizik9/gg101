@@ -104,6 +104,7 @@ export const createOffer: RequestHandler = async (req, res) => {
     budgetTON,
     stack = "",
     makerAddress = "",
+    ownerAddress = "",
     deadline = null,
   } = req.body ?? {};
   if (!title || typeof budgetTON !== "number" || budgetTON < 0) {
@@ -133,6 +134,8 @@ export const createOffer: RequestHandler = async (req, res) => {
       }
     }
 
+    const ownerAddr = String(ownerAddress || "").trim();
+
     const created = await prisma.offer.create({
       data: {
         title,
@@ -140,6 +143,7 @@ export const createOffer: RequestHandler = async (req, res) => {
         budgetTON,
         status: "open",
         creatorId,
+        ownerAddress: ownerAddr || null,
         deadlineISO,
       },
       select: {
@@ -150,6 +154,7 @@ export const createOffer: RequestHandler = async (req, res) => {
         status: true,
         deadlineISO: true,
         createdAt: true,
+        ownerAddress: true,
       },
     });
     res.status(201).json(created);
