@@ -1,5 +1,6 @@
 import type { RequestHandler } from "express";
 import { prisma } from "../lib/prisma";
+import { Address } from "@ton/core";
 
 export const applyToOffer: RequestHandler = async (req, res) => {
   try {
@@ -57,9 +58,31 @@ export const getApplicationsByOffer: RequestHandler = async (req, res) => {
       return res.status(400).json({ error: "offerId required" });
     }
 
-    const applications = await prisma.application.findMany({
+    const applicationsRaw = await prisma.application.findMany({
       where: { offerId: String(offerId) },
       orderBy: { createdAt: "desc" },
+    });
+
+    const applications = applicationsRaw.map((a) => {
+      let freelancerFriendly = a.freelancerAddress;
+      try {
+        const addr = Address.parse(a.freelancerAddress);
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
+      } catch {
+        try {
+          const parsed = Address.parseFriendly(a.freelancerAddress).address;
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
+        } catch {}
+      }
+      return { ...a, freelancerFriendly };
     });
 
     res.json({ applications });
@@ -142,10 +165,32 @@ export const getApplicationsByFreelancer: RequestHandler = async (req, res) => {
       return res.status(400).json({ error: "freelancerAddress required" });
     }
 
-    const applications = await prisma.application.findMany({
+    const applicationsRaw = await prisma.application.findMany({
       where: { freelancerAddress: String(freelancerAddress) },
       include: { offer: true },
       orderBy: { createdAt: "desc" },
+    });
+
+    const applications = applicationsRaw.map((a) => {
+      let freelancerFriendly = a.freelancerAddress;
+      try {
+        const addr = Address.parse(a.freelancerAddress);
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
+      } catch {
+        try {
+          const parsed = Address.parseFriendly(a.freelancerAddress).address;
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
+        } catch {}
+      }
+      return { ...a, freelancerFriendly };
     });
 
     res.json({ applications });
@@ -174,10 +219,32 @@ export const getApplicationsByCreator: RequestHandler = async (req, res) => {
       return res.json({ applications: [] });
     }
 
-    const applications = await prisma.application.findMany({
+    const applicationsRaw = await prisma.application.findMany({
       where: { offerId: { in: offerIds } },
       include: { offer: true },
       orderBy: { createdAt: "desc" },
+    });
+
+    const applications = applicationsRaw.map((a) => {
+      let freelancerFriendly = a.freelancerAddress;
+      try {
+        const addr = Address.parse(a.freelancerAddress);
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
+      } catch {
+        try {
+          const parsed = Address.parseFriendly(a.freelancerAddress).address;
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
+        } catch {}
+      }
+      return { ...a, freelancerFriendly };
     });
 
     res.json({ applications });

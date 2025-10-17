@@ -45,6 +45,7 @@ interface Candidate {
 
 export default function Profile() {
   const address = useWalletAddress();
+  const [friendlyAddress, setFriendlyAddress] = useState<string | null>(null);
   const [ordersAsExecutor, setOrdersAsExecutor] = useState<Order[]>([]);
   const [ordersAsClient, setOrdersAsClient] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
@@ -60,6 +61,24 @@ export default function Profile() {
   useEffect(() => {
     if (!address) return;
     let mounted = true;
+
+    (async () => {
+      try {
+        const r = await fetch(
+          apiUrl(`/api/ton/format?address=${encodeURIComponent(address)}`),
+        );
+        if (mounted) {
+          if (r.ok) {
+            const j = await r.json();
+            setFriendlyAddress(String(j.friendly || address));
+          } else {
+            setFriendlyAddress(address);
+          }
+        }
+      } catch {
+        if (mounted) setFriendlyAddress(address);
+      }
+    })();
 
     async function loadOrders() {
       try {
@@ -182,14 +201,14 @@ export default function Profile() {
                 Wallet Address (friendly)
               </div>
               <div className="font-mono break-all text-sm">
-                {address || "Not connected"}
+                {friendlyAddress || address || "Not connected"}
               </div>
             </div>
 
             <div>
               <div className="text-xs text-white/60">Nickname</div>
               <div className="font-mono break-all text-sm">
-                {address || "Not connected"}
+                {friendlyAddress || address || "Not connected"}
               </div>
             </div>
           </div>
@@ -316,7 +335,8 @@ export default function Profile() {
                     >
                       <div className="flex-1">
                         <div className="font-mono text-sm break-all">
-                          {candidate.freelancerAddress}
+                          {(candidate as any).freelancerFriendly ||
+                            candidate.freelancerAddress}
                         </div>
                         <div className="mt-1 text-xs text-white/60">
                           Applied{" "}

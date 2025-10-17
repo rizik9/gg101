@@ -34,6 +34,7 @@ import { PING_MESSAGE, TON_API_BASE, CORS_ORIGIN } from "./config";
 import { resetDatabase, setDefaultDeadlinesAdmin } from "./routes/admin";
 import { handleTelegramWebhook } from "./routes/telegram";
 import { ensureSelfChat } from "./routes/chat";
+import { formatAddress } from "./routes/ton";
 
 export function createServer() {
   const app = express();
@@ -100,8 +101,9 @@ export function createServer() {
   // Chat helpers
   app.post("/api/chat/self", ensureSelfChat);
 
-  // TON chain info proxy
+  // TON chain info and helpers
   app.get("/api/ton/info", tonChainInfo);
+  app.get("/api/ton/format", formatAddress);
 
   // Telegram bot webhook
   app.post("/api/telegram/webhook", handleTelegramWebhook);

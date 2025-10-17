@@ -20,7 +20,10 @@ export default function OfferPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (seed || !id) return;
+    if (!id) return;
+    const needFetch =
+      !seed || !(seed as any).ownerAddress || !(seed as any).makerAddress;
+    if (!needFetch) return;
     let mounted = true;
     async function load() {
       setLoading(true);
@@ -94,6 +97,16 @@ export default function OfferPage() {
     }
   }, [minimal?.deadlineISO]);
 
+  const makerDisplay = offer
+    ? String(
+        offer.makerFriendly ||
+          offer.ownerFriendly ||
+          formatTonAddress(
+            String(offer.makerAddress || offer.ownerAddress || ""),
+          ),
+      )
+    : "";
+
   return (
     <div className="min-h-[calc(100dvh-160px)] bg-[hsl(217,33%,9%)] text-white">
       <div className="mx-auto w-full max-w-2xl px-4 py-10">
@@ -124,9 +137,9 @@ export default function OfferPage() {
             <div className="mt-1 text-xs text-white/60">
               Status: {minimal.status}
             </div>
-            {offer?.ownerAddress && (
+            {makerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Owner: {offer.ownerAddress}
+                Заказчик: {makerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
@@ -221,7 +234,9 @@ export default function OfferPage() {
                   className="flex-1 bg-primary text-primary-foreground"
                   onClick={async () => {
                     try {
-                      const maker = String(offer?.makerAddress || "");
+                      const maker = String(
+                        offer?.makerAddress || offer?.ownerAddress || "",
+                      );
                       if (!me) {
                         alert("Connect wallet to message maker");
                         return;

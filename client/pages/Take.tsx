@@ -13,6 +13,7 @@ interface Offer {
   createdAt: string;
   imageUrl?: string | null;
   ownerAddress?: string;
+  ownerFriendly?: string;
 }
 
 export default function Take() {
@@ -52,6 +53,7 @@ export default function Take() {
             createdAt: String(d.createdAt ?? new Date().toISOString()),
             imageUrl: d.imageUrl ?? null,
             ownerAddress: d.ownerAddress ?? undefined,
+            ownerFriendly: d.ownerFriendly ?? undefined,
           }));
           const seen = new Set<string>();
           const deduped: Offer[] = [];
@@ -165,7 +167,7 @@ export default function Take() {
                   </div>
                   {o.ownerAddress && (
                     <div className="text-xs text-white/60 break-all">
-                      Owner: {o.ownerAddress}
+                      Owner: {o.ownerFriendly || o.ownerAddress}
                     </div>
                   )}
                   <div className="flex items-center justify-between text-xs text-white/60">
@@ -195,7 +197,7 @@ export default function Take() {
                   </div>
                   {o.ownerAddress && (
                     <div className="mt-1 text-xs text-white/60 truncate">
-                      Owner: {o.ownerAddress}
+                      Owner: {o.ownerFriendly || o.ownerAddress}
                     </div>
                   )}
                 </>
