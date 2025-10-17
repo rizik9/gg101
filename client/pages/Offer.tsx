@@ -99,9 +99,7 @@ export default function OfferPage() {
     }
   }, [minimal?.deadlineISO]);
 
-  const ownerDisplay = offer
-    ? String(offer.ownerAddress || offer.makerAddress || "")
-    : "";
+  const makerDisplay = offer ? String(offer.makerAddress || "") : "";
 
   return (
     <div className="min-h-[calc(100dvh-160px)] bg-[hsl(217,33%,9%)] text-white">
@@ -133,9 +131,9 @@ export default function OfferPage() {
             <div className="mt-1 text-xs text-white/60">
               Status: {minimal.status}
             </div>
-            {ownerDisplay && (
+            {makerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Owner: {ownerDisplay}
+                Maker: {makerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
