@@ -12,6 +12,7 @@ interface Offer {
   status: string;
   createdAt: string;
   imageUrl?: string | null;
+  ownerAddress?: string;
 }
 
 export default function Take() {
@@ -50,6 +51,7 @@ export default function Take() {
             status: String(d.status ?? "open"),
             createdAt: String(d.createdAt ?? new Date().toISOString()),
             imageUrl: d.imageUrl ?? null,
+            ownerAddress: d.ownerAddress ?? undefined,
           }));
           const seen = new Set<string>();
           const deduped: Offer[] = [];
@@ -161,6 +163,11 @@ export default function Take() {
                   <div className="text-sm text-white/80 whitespace-pre-wrap">
                     {o.description || "No description"}
                   </div>
+                  {o.ownerAddress && (
+                    <div className="text-xs text-white/60 break-all">
+                      Owner: {o.ownerAddress}
+                    </div>
+                  )}
                   <div className="flex items-center justify-between text-xs text-white/60">
                     <div>
                       {o.budgetTON} TON •{" "}
@@ -186,6 +193,11 @@ export default function Take() {
                     {o.budgetTON} TON •{" "}
                     {new Date(o.createdAt).toLocaleDateString()}
                   </div>
+                  {o.ownerAddress && (
+                    <div className="mt-1 text-xs text-white/60 truncate">
+                      Owner: {o.ownerAddress}
+                    </div>
+                  )}
                 </>
               )}
             </div>

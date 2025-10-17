@@ -16,10 +16,8 @@ export const getOfferById: RequestHandler = async (req, res) => {
         status: true,
         deadlineISO: true,
         createdAt: true,
-
+        ownerAddress: true,
         creator: { select: { address: true } },
-
-        makerAddress: true,
       },
     });
     if (!offerRaw) return res.status(404).json({ error: "not_found" });
@@ -32,6 +30,7 @@ export const getOfferById: RequestHandler = async (req, res) => {
       deadlineISO: offerRaw.deadlineISO || null,
       createdAt: offerRaw.createdAt,
       makerAddress: offerRaw.creator?.address || "",
+      ownerAddress: offerRaw.ownerAddress || "",
     };
     res.json({ offer });
   } catch (e: any) {
@@ -87,6 +86,7 @@ export const listOffers: RequestHandler = async (req, res) => {
         budgetTON: true,
         status: true,
         createdAt: true,
+        ownerAddress: true,
       },
       orderBy: { createdAt: "desc" },
     });
@@ -104,6 +104,7 @@ export const createOffer: RequestHandler = async (req, res) => {
     budgetTON,
     stack = "",
     makerAddress = "",
+    ownerAddress = "",
     deadline = null,
   } = req.body ?? {};
   if (!title || typeof budgetTON !== "number" || budgetTON < 0) {
@@ -133,6 +134,8 @@ export const createOffer: RequestHandler = async (req, res) => {
       }
     }
 
+    const ownerAddr = String(ownerAddress || "").trim();
+
     const created = await prisma.offer.create({
       data: {
         title,
@@ -140,6 +143,7 @@ export const createOffer: RequestHandler = async (req, res) => {
         budgetTON,
         status: "open",
         creatorId,
+        ownerAddress: ownerAddr || null,
         deadlineISO,
       },
       select: {
@@ -150,11 +154,26 @@ export const createOffer: RequestHandler = async (req, res) => {
         status: true,
         deadlineISO: true,
         createdAt: true,
+        ownerAddress: true,
       },
     });
     res.status(201).json(created);
   } catch (e: any) {
     console.error("createOffer error:", e);
+    res.status(500).json({ error: "internal_error" });
+  }
+};
+
+export const setDefaultDeadlines: RequestHandler = async (_req, res) => {
+  try {
+    const defaultDeadline = new Date("2026-01-01T22:29:00Z");
+    const updated = await prisma.offer.updateMany({
+      where: { deadlineISO: null },
+      data: { deadlineISO: defaultDeadline },
+    });
+    res.json({ success: true, updated: updated.count });
+  } catch (e: any) {
+    console.error("setDefaultDeadlines error:", e);
     res.status(500).json({ error: "internal_error" });
   }
 };

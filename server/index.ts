@@ -7,6 +7,7 @@ import {
   listOffers,
   tonChainInfo,
   getOfferById,
+  setDefaultDeadlines,
 } from "./routes/offers";
 import { getUserByAddress, upsertUser } from "./routes/users";
 import {
@@ -30,7 +31,7 @@ import { postTyping } from "./routes/chat-typing";
 import { postInboxRead } from "./routes/inbox-read";
 
 import { PING_MESSAGE, TON_API_BASE, CORS_ORIGIN } from "./config";
-import { resetDatabase } from "./routes/admin";
+import { resetDatabase, setDefaultDeadlinesAdmin } from "./routes/admin";
 import { handleTelegramWebhook } from "./routes/telegram";
 import { ensureSelfChat } from "./routes/chat";
 
@@ -62,6 +63,7 @@ export function createServer() {
   app.get("/api/offers", listOffers);
   app.get("/api/offers/:id", getOfferById);
   app.post("/api/offers", createOffer);
+  app.post("/api/offers/migrate/set-default-deadlines", setDefaultDeadlines);
 
   // Applications API (specific routes before parameterized ones)
   app.get("/api/applications/freelancer", getApplicationsByFreelancer);
@@ -106,6 +108,7 @@ export function createServer() {
 
   // Admin
   app.post("/api/admin/reset", resetDatabase);
+  app.post("/api/admin/set-default-deadlines", setDefaultDeadlinesAdmin);
 
   // Serve TonConnect manifest with CORS to satisfy wallets
   app.get("/tonconnect-manifest.json", async (req, res) => {

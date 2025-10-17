@@ -40,6 +40,7 @@ export default function CreateOffer() {
         budgetTON: Number(budget),
         stack,
         makerAddress: address,
+        ownerAddress: address,
       };
 
       if (deadline) {
