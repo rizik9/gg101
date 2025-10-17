@@ -20,7 +20,12 @@ export default function OfferPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    if (seed || !id) return;
+    if (!id) return;
+    const needFetch =
+      !seed ||
+      !(seed as any).ownerAddress ||
+      !(seed as any).makerAddress;
+    if (!needFetch) return;
     let mounted = true;
     async function load() {
       setLoading(true);
@@ -94,6 +99,10 @@ export default function OfferPage() {
     }
   }, [minimal?.deadlineISO]);
 
+  const ownerDisplay = offer
+    ? String(offer.ownerAddress || offer.makerAddress || "")
+    : "";
+
   return (
     <div className="min-h-[calc(100dvh-160px)] bg-[hsl(217,33%,9%)] text-white">
       <div className="mx-auto w-full max-w-2xl px-4 py-10">
@@ -124,9 +133,9 @@ export default function OfferPage() {
             <div className="mt-1 text-xs text-white/60">
               Status: {minimal.status}
             </div>
-            {offer?.ownerAddress && (
+            {ownerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Owner: {offer.ownerAddress}
+                Owner: {ownerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
