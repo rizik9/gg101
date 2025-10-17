@@ -147,7 +147,9 @@ export default function OfferPage() {
                 <input
                   type="datetime-local"
                   value={deadline}
-                  onChange={(e) => me === offer?.makerAddress && setDeadline(e.target.value)}
+                  onChange={(e) =>
+                    me === offer?.makerAddress && setDeadline(e.target.value)
+                  }
                   disabled={me !== offer?.makerAddress}
                   className="h-10 w-full rounded-md bg-white/5 text-white border border-white/10 px-3 text-sm outline-none focus:ring-2 focus:ring-primary/40 disabled:opacity-50 disabled:cursor-not-allowed"
                 />
