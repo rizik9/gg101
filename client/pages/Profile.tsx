@@ -5,7 +5,6 @@ import { apiUrl } from "@/lib/api";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { formatTonAddress } from "@/lib/ton";
 
 interface Order {
   id: string;
