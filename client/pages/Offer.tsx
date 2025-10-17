@@ -124,6 +124,11 @@ export default function OfferPage() {
             <div className="mt-1 text-xs text-white/60">
               Status: {minimal.status}
             </div>
+            {offer?.ownerAddress && (
+              <div className="mt-1 text-xs text-white/60 break-all">
+                Owner: {offer.ownerAddress}
+              </div>
+            )}
             {minimal.deadlineISO && (
               <div className="mt-1 text-xs text-white/60">
                 Deadline: {new Date(minimal.deadlineISO).toLocaleString()}
