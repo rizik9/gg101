@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNavigate } from "react-router-dom";
 import { apiUrl } from "@/lib/api";
-import { formatTonAddress } from "@/lib/ton";
 
 interface Offer {
   id: string;
@@ -168,7 +167,7 @@ export default function Take() {
                   </div>
                   {o.ownerAddress && (
                     <div className="text-xs text-white/60 break-all">
-                      Owner: {o.ownerFriendly || formatTonAddress(o.ownerAddress)}
+                      Owner: {o.ownerFriendly || o.ownerAddress}
                     </div>
                   )}
                   <div className="flex items-center justify-between text-xs text-white/60">
@@ -198,7 +197,7 @@ export default function Take() {
                   </div>
                   {o.ownerAddress && (
                     <div className="mt-1 text-xs text-white/60 truncate">
-                      Owner: {o.ownerFriendly || formatTonAddress(o.ownerAddress)}
+                      Owner: {o.ownerFriendly || o.ownerAddress}
                     </div>
                   )}
                 </>
