@@ -3,6 +3,22 @@ import { prisma } from "../lib/prisma";
 import { TON_API_BASE, TON_API_KEY } from "../config";
 import { Address } from "@ton/core";
 
+function formatFriendly(input?: string | null) {
+  const raw = String(input ?? "").trim();
+  if (!raw) return "";
+  try {
+    const addr = Address.parse(raw);
+    return addr.toString({ urlSafe: true, bounceable: false, testOnly: false });
+  } catch (e) {
+    try {
+      const parsed = Address.parseFriendly(raw).address;
+      return parsed.toString({ urlSafe: true, bounceable: false, testOnly: false });
+    } catch {
+      return raw;
+    }
+  }
+}
+
 export const getOfferById: RequestHandler = async (req, res) => {
   const id = String(req.params.id || "").trim();
   if (!id) return res.status(400).json({ error: "id required" });
