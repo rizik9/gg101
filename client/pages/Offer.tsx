@@ -100,7 +100,9 @@ export default function OfferPage() {
     }
   }, [minimal?.deadlineISO]);
 
-  const makerDisplay = offer ? String(offer.makerAddress || "") : "";
+  const makerDisplay = offer
+    ? formatTonAddress(String(offer.makerAddress || ""))
+    : "";
 
   return (
     <div className="min-h-[calc(100dvh-160px)] bg-[hsl(217,33%,9%)] text-white">
