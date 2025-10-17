@@ -108,6 +108,7 @@ export function createServer() {
 
   // Admin
   app.post("/api/admin/reset", resetDatabase);
+  app.post("/api/admin/set-default-deadlines", setDefaultDeadlinesAdmin);
 
   // Serve TonConnect manifest with CORS to satisfy wallets
   app.get("/tonconnect-manifest.json", async (req, res) => {
