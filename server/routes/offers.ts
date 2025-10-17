@@ -89,6 +89,7 @@ export const listOffers: RequestHandler = async (req, res) => {
         budgetTON: true,
         status: true,
         createdAt: true,
+        ownerAddress: true,
       },
       orderBy: { createdAt: "desc" },
     });
