@@ -12,6 +12,7 @@ interface Offer {
   status: string;
   createdAt: string;
   imageUrl?: string | null;
+  ownerAddress?: string;
 }
 
 export default function Take() {
