@@ -62,6 +62,24 @@ export default function Profile() {
     if (!address) return;
     let mounted = true;
 
+    (async () => {
+      try {
+        const r = await fetch(
+          apiUrl(`/api/ton/format?address=${encodeURIComponent(address)}`),
+        );
+        if (mounted) {
+          if (r.ok) {
+            const j = await r.json();
+            setFriendlyAddress(String(j.friendly || address));
+          } else {
+            setFriendlyAddress(address);
+          }
+        }
+      } catch {
+        if (mounted) setFriendlyAddress(address);
+      }
+    })();
+
     async function loadOrders() {
       try {
         setLoading(true);
