@@ -5,6 +5,7 @@ import { apiUrl } from "@/lib/api";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { formatTonAddress } from "@/lib/ton";
 
 interface Order {
   id: string;
@@ -182,14 +183,14 @@ export default function Profile() {
                 Wallet Address (friendly)
               </div>
               <div className="font-mono break-all text-sm">
-                {address || "Not connected"}
+                {formatTonAddress(address) || "Not connected"}
               </div>
             </div>
 
             <div>
               <div className="text-xs text-white/60">Nickname</div>
               <div className="font-mono break-all text-sm">
-                {address || "Not connected"}
+                {formatTonAddress(address) || "Not connected"}
               </div>
             </div>
           </div>
@@ -316,7 +317,7 @@ export default function Profile() {
                     >
                       <div className="flex-1">
                         <div className="font-mono text-sm break-all">
-                          {candidate.freelancerAddress}
+                          {formatTonAddress(candidate.freelancerAddress)}
                         </div>
                         <div className="mt-1 text-xs text-white/60">
                           Applied{" "}
