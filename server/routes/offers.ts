@@ -167,6 +167,20 @@ export const createOffer: RequestHandler = async (req, res) => {
   }
 };
 
+export const setDefaultDeadlines: RequestHandler = async (_req, res) => {
+  try {
+    const defaultDeadline = new Date("2026-01-01T22:29:00Z");
+    const updated = await prisma.offer.updateMany({
+      where: { deadlineISO: null },
+      data: { deadlineISO: defaultDeadline },
+    });
+    res.json({ success: true, updated: updated.count });
+  } catch (e: any) {
+    console.error("setDefaultDeadlines error:", e);
+    res.status(500).json({ error: "internal_error" });
+  }
+};
+
 export const tonChainInfo: RequestHandler = async (_req, res) => {
   try {
     const origin = TON_API_BASE.replace(/\/$/, "");
