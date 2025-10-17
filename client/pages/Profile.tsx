@@ -335,7 +335,8 @@ export default function Profile() {
                     >
                       <div className="flex-1">
                         <div className="font-mono text-sm break-all">
-                          {(candidate as any).freelancerFriendly || candidate.freelancerAddress}
+                          {(candidate as any).freelancerFriendly ||
+                            candidate.freelancerAddress}
                         </div>
                         <div className="mt-1 text-xs text-white/60">
                           Applied{" "}

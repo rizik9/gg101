@@ -67,11 +67,19 @@ export const getApplicationsByOffer: RequestHandler = async (req, res) => {
       let freelancerFriendly = a.freelancerAddress;
       try {
         const addr = Address.parse(a.freelancerAddress);
-        freelancerFriendly = addr.toString({ urlSafe: true, bounceable: false, testOnly: false });
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
       } catch {
         try {
           const parsed = Address.parseFriendly(a.freelancerAddress).address;
-          freelancerFriendly = parsed.toString({ urlSafe: true, bounceable: false, testOnly: false });
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
         } catch {}
       }
       return { ...a, freelancerFriendly };
@@ -167,11 +175,19 @@ export const getApplicationsByFreelancer: RequestHandler = async (req, res) => {
       let freelancerFriendly = a.freelancerAddress;
       try {
         const addr = Address.parse(a.freelancerAddress);
-        freelancerFriendly = addr.toString({ urlSafe: true, bounceable: false, testOnly: false });
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
       } catch {
         try {
           const parsed = Address.parseFriendly(a.freelancerAddress).address;
-          freelancerFriendly = parsed.toString({ urlSafe: true, bounceable: false, testOnly: false });
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
         } catch {}
       }
       return { ...a, freelancerFriendly };
@@ -213,11 +229,19 @@ export const getApplicationsByCreator: RequestHandler = async (req, res) => {
       let freelancerFriendly = a.freelancerAddress;
       try {
         const addr = Address.parse(a.freelancerAddress);
-        freelancerFriendly = addr.toString({ urlSafe: true, bounceable: false, testOnly: false });
+        freelancerFriendly = addr.toString({
+          urlSafe: true,
+          bounceable: false,
+          testOnly: false,
+        });
       } catch {
         try {
           const parsed = Address.parseFriendly(a.freelancerAddress).address;
-          freelancerFriendly = parsed.toString({ urlSafe: true, bounceable: false, testOnly: false });
+          freelancerFriendly = parsed.toString({
+            urlSafe: true,
+            bounceable: false,
+            testOnly: false,
+          });
         } catch {}
       }
       return { ...a, freelancerFriendly };

@@ -12,7 +12,11 @@ function formatFriendly(input?: string | null) {
   } catch (e) {
     try {
       const parsed = Address.parseFriendly(raw).address;
-      return parsed.toString({ urlSafe: true, bounceable: false, testOnly: false });
+      return parsed.toString({
+        urlSafe: true,
+        bounceable: false,
+        testOnly: false,
+      });
     } catch {
       return raw;
     }

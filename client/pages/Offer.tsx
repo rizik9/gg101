@@ -22,9 +22,7 @@ export default function OfferPage() {
   useEffect(() => {
     if (!id) return;
     const needFetch =
-      !seed ||
-      !(seed as any).ownerAddress ||
-      !(seed as any).makerAddress;
+      !seed || !(seed as any).ownerAddress || !(seed as any).makerAddress;
     if (!needFetch) return;
     let mounted = true;
     async function load() {
@@ -103,7 +101,9 @@ export default function OfferPage() {
     ? String(
         offer.makerFriendly ||
           offer.ownerFriendly ||
-          formatTonAddress(String(offer.makerAddress || offer.ownerAddress || "")),
+          formatTonAddress(
+            String(offer.makerAddress || offer.ownerAddress || ""),
+          ),
       )
     : "";
 
