@@ -101,7 +101,7 @@ export default function OfferPage() {
   }, [minimal?.deadlineISO]);
 
   const makerDisplay = offer
-    ? formatTonAddress(String(offer.makerAddress || ""))
+    ? formatTonAddress(String(offer.makerAddress || offer.ownerAddress || ""))
     : "";
 
   return (
@@ -136,7 +136,7 @@ export default function OfferPage() {
             </div>
             {makerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Заказчик: {makerDisplay}
+                Заказ��ик: {makerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
@@ -231,7 +231,9 @@ export default function OfferPage() {
                   className="flex-1 bg-primary text-primary-foreground"
                   onClick={async () => {
                     try {
-                      const maker = String(offer?.makerAddress || "");
+                      const maker = String(
+                        offer?.makerAddress || offer?.ownerAddress || "",
+                      );
                       if (!me) {
                         alert("Connect wallet to message maker");
                         return;
