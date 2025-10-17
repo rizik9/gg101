@@ -45,6 +45,7 @@ interface Candidate {
 
 export default function Profile() {
   const address = useWalletAddress();
+  const [friendlyAddress, setFriendlyAddress] = useState<string | null>(null);
   const [ordersAsExecutor, setOrdersAsExecutor] = useState<Order[]>([]);
   const [ordersAsClient, setOrdersAsClient] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
