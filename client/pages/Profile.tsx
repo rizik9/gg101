@@ -201,14 +201,14 @@ export default function Profile() {
                 Wallet Address (friendly)
               </div>
               <div className="font-mono break-all text-sm">
-                {formatTonAddress(address) || "Not connected"}
+                {friendlyAddress || address || "Not connected"}
               </div>
             </div>
 
             <div>
               <div className="text-xs text-white/60">Nickname</div>
               <div className="font-mono break-all text-sm">
-                {formatTonAddress(address) || "Not connected"}
+                {friendlyAddress || address || "Not connected"}
               </div>
             </div>
           </div>
