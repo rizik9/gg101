@@ -63,6 +63,7 @@ export function createServer() {
   app.get("/api/offers", listOffers);
   app.get("/api/offers/:id", getOfferById);
   app.post("/api/offers", createOffer);
+  app.post("/api/offers/migrate/set-default-deadlines", setDefaultDeadlines);
 
   // Applications API (specific routes before parameterized ones)
   app.get("/api/applications/freelancer", getApplicationsByFreelancer);
