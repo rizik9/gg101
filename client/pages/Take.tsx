@@ -53,6 +53,7 @@ export default function Take() {
             createdAt: String(d.createdAt ?? new Date().toISOString()),
             imageUrl: d.imageUrl ?? null,
             ownerAddress: d.ownerAddress ?? undefined,
+            ownerFriendly: d.ownerFriendly ?? undefined,
           }));
           const seen = new Set<string>();
           const deduped: Offer[] = [];
