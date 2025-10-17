@@ -14,6 +14,7 @@ interface Offer {
   createdAt: string;
   imageUrl?: string | null;
   ownerAddress?: string;
+  ownerFriendly?: string;
 }
 
 export default function Take() {
