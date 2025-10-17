@@ -117,11 +117,13 @@ model Offer {
   createdAt   DateTime     @default(now())
   creatorId   String?
   creator     User?        @relation(fields: [creatorId], references: [id])
+  ownerAddress String?
   reviews     Review[]     @relation("OfferReviews")
   orders      Order[]
   applications Application[] @relation("OfferApplications")
 
   @@index([createdAt])
+  @@index([ownerAddress])
 }
 
 model Application {
