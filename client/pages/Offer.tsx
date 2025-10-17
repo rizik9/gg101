@@ -136,7 +136,7 @@ export default function OfferPage() {
             </div>
             {makerDisplay && (
               <div className="mt-1 text-xs text-white/60 break-all">
-                Maker: {makerDisplay}
+                Заказчик: {makerDisplay}
               </div>
             )}
             {minimal.deadlineISO && (
