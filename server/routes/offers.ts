@@ -38,6 +38,8 @@ export const getOfferById: RequestHandler = async (req, res) => {
       },
     });
     if (!offerRaw) return res.status(404).json({ error: "not_found" });
+    const makerAddress = offerRaw.creator?.address || "";
+    const ownerAddress = offerRaw.ownerAddress || "";
     const offer = {
       id: offerRaw.id,
       title: offerRaw.title,
@@ -46,8 +48,10 @@ export const getOfferById: RequestHandler = async (req, res) => {
       status: offerRaw.status,
       deadlineISO: offerRaw.deadlineISO || null,
       createdAt: offerRaw.createdAt,
-      makerAddress: offerRaw.creator?.address || "",
-      ownerAddress: offerRaw.ownerAddress || "",
+      makerAddress,
+      ownerAddress,
+      makerFriendly: formatFriendly(makerAddress),
+      ownerFriendly: formatFriendly(ownerAddress),
     };
     res.json({ offer });
   } catch (e: any) {
@@ -94,7 +98,7 @@ export const listOffers: RequestHandler = async (req, res) => {
 
     const where = filters.length ? { AND: filters } : undefined;
 
-    const items = await prisma.offer.findMany({
+    const itemsRaw = await prisma.offer.findMany({
       where,
       select: {
         id: true,
@@ -107,6 +111,10 @@ export const listOffers: RequestHandler = async (req, res) => {
       },
       orderBy: { createdAt: "desc" },
     });
+    const items = itemsRaw.map((it) => ({
+      ...it,
+      ownerFriendly: formatFriendly(it.ownerAddress || ""),
+    }));
     res.json({ items });
   } catch (e: any) {
     console.error("listOffers error:", e);
@@ -174,7 +182,10 @@ export const createOffer: RequestHandler = async (req, res) => {
         ownerAddress: true,
       },
     });
-    res.status(201).json(created);
+    res.status(201).json({
+      ...created,
+      ownerFriendly: formatFriendly(created.ownerAddress || ""),
+    });
   } catch (e: any) {
     console.error("createOffer error:", e);
     res.status(500).json({ error: "internal_error" });
